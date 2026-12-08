@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it" data-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Syk &amp; Dan — Bellissima</title>
+  <meta name="claude:search" content="Sito musicale per un duo: un mangiacassette vintage su fondo scuro inserisce la cassetta mentre si scorre la pagina. Alla fine si preme Play, le bobine girano e un collegamento porta al brano su Spotify. Esperienza scroll cinematografica, analogica, pensata per telefono.">
+  <meta name="description" content="Syk &amp; Dan: ascolta Bellissima su Spotify.">
+  <meta name="theme-color" content="#17191a">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#playBtn" id="skipLink">Vai al tasto Play</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Syk &amp; Dan, home">Syk <span aria-hidden="true">&amp;</span><span class="sr">e</span> Dan</a>
+    <a class="spotify-link" id="topSpotify" href="https://open.spotify.com/track/1tgtoEXbBjlDPf69GlzIrl"
+       target="_blank" rel="noopener noreferrer" data-spotify>
+      <span>Ascolta su Spotify</span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- Esperienza principale: il lettore -->
+    <section class="runway" id="runway" aria-label="Lettore a cassette">
+      <div class="stage" id="stage">
+        <div class="viewer" id="viewer">
+          <img class="layer" id="poster" alt="" decoding="async" hidden>
+          <video class="layer" id="vScroll" muted playsinline webkit-playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+          <video class="layer" id="vPress" muted playsinline webkit-playsinline preload="none"
+                 disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+          <video class="layer" id="vLoop" muted playsinline webkit-playsinline preload="none" loop
+                 disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+          <button class="hotspot" id="hotspot" type="button" hidden
+                  aria-label="Premi il tasto Play del lettore">
+            <span class="hotspot-ring" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="dock" id="dock">
+          <!-- caricamento -->
+          <div class="panel" data-for="loading">
+            <p class="label">Caricamento del lettore</p>
+            <div class="meter" aria-hidden="true"><span id="loadBar"></span></div>
+          </div>
+
+          <!-- inserimento (scroll) -->
+          <div class="panel" data-for="inserting">
+            <p class="hint"><span class="hint-line" aria-hidden="true"></span>Scorri per inserire la cassetta</p>
+            <button class="text-btn" id="skipToPlay" type="button">Vai direttamente a Play</button>
+          </div>
+
+          <!-- pronto -->
+          <div class="panel" data-for="ready">
+            <p class="label">Cassetta pronta</p>
+            <button class="primary" id="playBtn" type="button">
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+              <span>Premi Play per ascoltare <span data-track-title>Bellissima</span></span>
+            </button>
+            <p class="note" data-audio-note hidden>Anteprima audio non ancora disponibile: per ora è una prova visiva.</p>
+          </div>
+
+          <!-- pressione -->
+          <div class="panel" data-for="pressing">
+            <p class="label">Play</p>
+          </div>
+
+          <!-- riproduzione / pausa / fine -->
+          <div class="panel" data-for="playing paused ended">
+            <p class="label" id="playStatus">In riproduzione</p>
+            <div class="controls" role="group" aria-label="Controlli">
+              <button class="ctl" id="pauseBtn" type="button" aria-label="Pausa">
+                <svg class="ico i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+                <svg class="ico i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+              </button>
+              <button class="ctl" id="muteBtn" type="button" aria-label="Disattiva audio" aria-pressed="false" hidden>
+                <svg class="ico i-vol" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 010 5M12.8 3.8a6 6 0 010 8.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <svg class="ico i-mute" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+              </button>
+              <input class="vol" id="volume" type="range" min="0" max="1" step="0.05" value="0.9" aria-label="Volume" hidden>
+              <button class="ctl" id="unlockBtn" type="button" hidden>Attiva audio</button>
+              <a class="ctl ctl-spotify" href="https://open.spotify.com/track/1tgtoEXbBjlDPf69GlzIrl"
+                 target="_blank" rel="noopener noreferrer" data-spotify>Spotify <span aria-hidden="true">↗</span></a>
+              <button class="ctl" id="restartBtn" type="button" aria-label="Ricomincia dall'inserimento">
+                <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 104.5-4.5H6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 1L3.8 3.5 6.5 6z"/></svg>
+              </button>
+            </div>
+            <p class="note" id="playNote"></p>
+          </div>
+
+          <!-- errore -->
+          <div class="panel" data-for="error">
+            <p class="error-text" id="errorText">Il video non si è caricato.</p>
+            <div class="controls">
+              <button class="primary small" id="staticPlayBtn" type="button">Continua senza animazione</button>
+              <button class="ctl" id="retryBtn" type="button">Riprova</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stato neutro per brani senza video dedicato -->
+    <section class="neutral" id="neutral" hidden aria-labelledby="neutralTitle">
+      <p class="label">Syk &amp; Dan</p>
+      <h1 id="neutralTitle" data-track-title></h1>
+      <a class="primary" href="#" target="_blank" rel="noopener noreferrer" data-spotify>Ascolta su Spotify ↗</a>
+      <p class="note">L’animazione del lettore per questo brano non è ancora disponibile.</p>
+    </section>
+
+    <section class="singles" aria-labelledby="singlesTitle">
+      <h2 class="label" id="singlesTitle">Singoli</h2>
+      <ul id="singlesList"></ul>
+      <a class="follow" id="followLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Segui Syk &amp; Dan su Spotify ↗</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Nessun cookie né tracciamento. Il sito non chiede accesso a microfono o fotocamera.</p>
+  </footer>
+
+  <p class="sr" id="announcer" aria-live="polite"></p>
+  <noscript><p class="noscript">Per l’animazione serve JavaScript. <a href="https://open.spotify.com/track/1tgtoEXbBjlDPf69GlzIrl">Ascolta Bellissima su Spotify</a>.</p></noscript>
+</body>
+</html>
