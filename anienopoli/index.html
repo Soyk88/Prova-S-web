@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anienopoli</title><meta name="description" content="Soldi, carte e contratti di Anienopoli dal telefono.">
+<meta name="theme-color" content="#2d4570"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Anienopoli">
+<link rel="icon" type="image/webp" href="img/castello.webp"><link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:F;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-stretch:75% 125%;font-display:swap}
+:root{--k:#3a2a1e;--paper:#fbf3e2;--bg:#e4d6b4;--red:#b03a2a;--green:#3f7a34;--navy:#2d4570;--blue:#2f6c8f;--b:2.5px solid var(--k);--r:14px;--lib:118px}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font:500 17px/1.35 F,system-ui,sans-serif;color:var(--k);background:var(--bg) url(img/carta.webp);background-size:300px;background-blend-mode:multiply;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button,input,select{font:600 18px F,system-ui,sans-serif;color:inherit}
+button{border:var(--b);border-radius:var(--r);background:var(--paper);min-height:50px;padding:9px 14px;cursor:pointer;touch-action:manipulation;line-height:1.15}
+button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #e9bd45;outline-offset:1px}
+.red{background:var(--red);color:#fff8ea}.green{background:var(--green);color:#fff8ea}.navy{background:var(--navy);color:#fff8ea}
+.x{background:var(--paper);border:var(--b);border-radius:var(--r);overflow:hidden}
+input,select{width:100%;border:var(--b);border-radius:12px;background:#fffaf0;padding:9px 12px;min-height:50px;font-size:20px}
+label{display:block;margin:14px 0 5px;font-weight:600}
+h2{font-size:21px;font-weight:700;line-height:1.15}h1,h2,p,span{text-wrap:pretty}
+.lato{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.errore{color:#9c2417;font-weight:600;margin-top:12px}
+
+#casa{max-width:960px;margin:auto;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:28px}
+#casa .copertina{height:min(38dvh,330px);border:var(--b);border-radius:var(--r);background:url(img/centro.webp) 48% 42%/max(100%,760px) auto;display:flex;align-items:end;justify-content:center}
+#casa h1{font-size:clamp(42px,13vw,84px);line-height:1;font-weight:700;color:#fff8ea;background:var(--red);border:var(--b);border-radius:var(--r);padding:6px 20px 10px;margin-bottom:-26px}
+#casa>p{text-align:center;margin:40px auto 16px;max-width:34ch}#casa>.errore{margin-bottom:0}
+.due{display:grid;gap:14px}.due form{padding:14px 16px 18px}.due form button{width:100%;margin-top:18px}
+#codice{text-transform:uppercase;letter-spacing:.2em}.spunta{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:14px}.spunta input{width:26px;min-height:26px;height:26px;accent-color:var(--navy);flex:none}
+
+header.lato{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;background:var(--navy);color:#fff8ea;padding-top:max(7px,env(safe-area-inset-top));padding-bottom:7px}
+header h1{font-size:21px;font-weight:700;margin-right:auto}header button{background:none;border:2px solid #fff8ea;color:#fff8ea;min-height:44px;padding:4px 12px;font-size:16px}
+#rete{background:#e9bd45;text-align:center;padding:6px;font-weight:600}
+main{display:grid;gap:14px;max-width:1240px;margin:auto;padding-top:12px;padding-bottom:28px;align-items:start}
+body.lib main{padding-bottom:calc(var(--lib) + 34px + env(safe-area-inset-bottom))}
+.col{display:grid;gap:14px;min-width:0}
+
+.turno{display:flex;align-items:center;gap:12px;padding:10px 14px}.turno div{flex:1;min-width:0}.turno strong{display:block;font-size:23px;line-height:1.1;overflow-wrap:anywhere}.turno.mio{background:var(--green);color:#fff8ea}.turno.mio button{color:var(--k)}
+.avviso{padding:12px 14px;background:#f3d06a}.avviso p{margin-bottom:10px}.avviso div{display:flex;gap:8px}.avviso button{flex:1}.avviso.mia{background:var(--paper);display:flex;gap:10px;align-items:center}.avviso.mia p{margin:0;flex:1;font-size:16px}.avviso.mia button{flex:none}
+.mazzi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mazzo{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;min-height:176px;background:var(--paper);box-shadow:4px 5px 0 var(--k);margin:0 4px 5px 0}
+.mazzo:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--k)}
+.mazzo i{flex:1;margin:10px 10px 6px;background:center/contain no-repeat}.mazzo span{padding:7px 4px;color:#fff8ea;font-size:19px;font-weight:700}
+#mi i{background-image:url(img/retro_i.webp)}#mp i{background-image:url(img/retro_p.webp)}#mi span{background:var(--red)}#mp span{background:var(--blue)}
+.tasti{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tasti .largo{grid-column:1/-1;min-height:62px;font-size:22px}
+.miei{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:7px}
+.mini{padding:0;overflow:hidden;display:flex;flex-direction:column;font-size:14px;font-weight:600;min-height:112px;position:relative;border-radius:11px}
+.mini u{display:block;height:17px;border-bottom:var(--b);width:100%}.mini img{width:100%;height:58px;object-fit:contain;padding:3px 4px 0}.mini span{padding:2px 4px 5px;line-height:1.08;margin:auto 0;overflow-wrap:anywhere}
+.mini em{position:absolute;right:4px;top:22px;font:700 12px F;background:var(--k);color:#fff8ea;border-radius:7px;padding:2px 6px}
+.mini.preso{opacity:.62}
+.righe{list-style:none;padding:0;margin-top:7px}.righe>li+li{border-top:2px solid var(--k)}
+.gioc{width:100%;border:0;border-radius:0;background:none;display:flex;align-items:center;gap:10px;text-align:left;padding:7px 12px}.gioc i,.pal{width:22px;height:22px;border-radius:50%;border:2px solid var(--k);flex:none;display:inline-block}.gioc span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.15}.gioc small{display:block;font-weight:400;font-size:14.500px}.gioc b{white-space:nowrap}
+#mov li{padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:16px}#mov span{flex:1;min-width:0;overflow-wrap:anywhere}#mov .no span{text-decoration:line-through;opacity:.6}#mov button{min-height:44px;font-size:15px;padding:4px 10px}
+.gb{padding:10px 12px}.gb .testa{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:600}.gb .testa b{margin-left:auto}.gb .fila{display:flex;gap:8px;margin-top:8px}.gb .fila button{flex:1;min-height:44px;font-size:16px;padding:4px}
+.gb .ord{display:flex;gap:6px;margin-left:auto}.gb .ord button{min-height:44px;min-width:48px;padding:0;font-size:22px}
+.lob{padding:16px;text-align:center}.cod{font-size:46px;font-weight:700;letter-spacing:.14em;line-height:1.15}.lob button{width:100%;margin-top:12px}
+
+/* libretto */
+#libretto{position:fixed;left:0;right:0;bottom:0;z-index:4;border:0;border-radius:0;padding:0;height:calc(var(--lib) + env(safe-area-inset-bottom));background:linear-gradient(#0000 0,#3a2a1ecc 46%,#3a2a1e);overflow:hidden;color:#fff8ea}
+#libretto:active{transform:none}
+#ventaglio{position:absolute;left:50%;top:6px;width:0;height:0}
+#ventaglio img{position:absolute;width:176px;left:-88px;top:8px;border-radius:4px;box-shadow:0 2px 7px #0008;transform-origin:50% 260%;transition:transform .25s}
+#libretto .tasca{position:absolute;left:0;right:0;bottom:0;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:#6b4329 url(img/pennello.webp);background-size:260px;border-top:3px solid var(--k);display:flex;justify-content:space-between;align-items:center;font-size:17px}
+#libretto .tasca b{font-size:27px;line-height:1}
+dialog{border:var(--b);border-radius:18px;padding:0;background:var(--paper) url(img/carta.webp);background-size:300px;color:inherit;width:min(480px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);margin:auto;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#2a1c14c9}
+.capo{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:var(--b);position:sticky;top:0;background:var(--paper);z-index:2}.capo h2{font-size:23px}.capo button{min-height:44px;font-size:16px;padding:4px 12px;flex:none}
+.corpo{padding:4px 16px 18px}.corpo>button,.corpo form>button{width:100%;margin-top:10px}.corpo>p{margin-top:12px}
+#dlib{width:min(760px,100vw);height:100dvh;max-height:100dvh;border-radius:0;border-width:0;background:#4a2f1e url(img/pennello.webp);background-size:300px}
+#dlib .capo{background:#6b4329;color:#fff8ea}#dlib .capo button{color:var(--k)}
+.taglio{display:block;width:calc(100% - 24px);margin:14px 12px 0;padding:0;border:0;background:none;color:#fff8ea;position:relative;text-align:left}
+.taglio img{width:100%;display:block;border-radius:8px;box-shadow:0 3px 10px #0009;transform-origin:50% 100%;animation:apri .28s ease-out backwards}
+@keyframes apri{from{transform:translateY(40vh) scale(.35);opacity:0}}
+.taglio .quante{position:absolute;right:10px;bottom:10px;background:var(--k);color:#fff8ea;border-radius:12px;padding:4px 12px;font-size:20px;font-weight:700}
+.taglio .scelte_{position:absolute;left:10px;top:10px;background:var(--green);border-radius:12px;padding:4px 12px;font-size:20px;font-weight:700}.taglio.on img{outline:5px solid #8fd07a}
+.togli_{position:absolute;left:10px;bottom:10px;min-height:44px;font-size:16px}.gruppo{position:relative}
+#paga2{position:sticky;bottom:0;background:var(--paper);border-top:var(--b);margin-top:16px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:3}#paga2 p{text-align:center;font-size:19px;margin-bottom:8px}#paga2 div{display:flex;flex-wrap:wrap;gap:8px}#paga2 div button{flex:1 1 30%}
+.scelte{display:flex;flex-wrap:wrap;gap:8px}.scelte button{min-height:46px;padding:6px 13px}.scelte button[aria-pressed=true]{background:var(--navy);color:#fff8ea}
+#importo{text-align:center;font-size:40px;font-weight:700;margin-bottom:8px}
+/* contratto */
+.con .fascia{padding:10px 14px;border-bottom:var(--b);display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}.con .fascia h2{font-size:24px}.con .fascia button{min-height:44px;font-size:16px;color:var(--k);padding:4px 12px}
+.con img.foto{display:block;width:min(100%,370px);height:min(200px,28dvh);object-fit:contain;margin:8px auto 0}.con table{width:100%;border-collapse:collapse;margin:8px 0}.con td{padding:5px 2px;border-top:1.500px solid #3a2a1e66}.con td+td{text-align:right;font-weight:700}.con tr.ora td{background:#f3d06a}.con .chi{font-size:18px;text-align:center}
+.asta{display:flex;gap:8px;margin-top:10px}.asta input{flex:1;min-width:0}.asta button{flex:none}
+/* carta pescata */
+#dcarta{background:none;border:0;overflow:visible;width:min(350px,calc(100vw - 40px));perspective:1300px}
+.gira{position:relative;transform-style:preserve-3d;animation:gira .75s .15s cubic-bezier(.4,.1,.3,1) both}@keyframes gira{from{transform:rotateY(180deg)}to{transform:none}}
+.gira>div{backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--k);border-radius:20px;background:var(--paper) url(img/carta.webp);background-size:300px;overflow:hidden}
+.gira .dietro{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column}.dietro i{flex:1;margin:22px;background:center/contain no-repeat}.dietro b{color:#fff8ea;text-align:center;font-size:30px;padding:12px}
+.davanti{text-align:center}.davanti .cima{color:#fff8ea;font-size:19px;font-weight:700;padding:8px;border-bottom:var(--b)}.davanti img{width:88%;height:min(200px,28dvh);object-fit:contain;margin:10px auto 0;display:block}.davanti h2{font-size:29px;margin-top:6px}.davanti p{padding:5px 18px 10px;font-size:18px}.davanti .eff{color:#fff8ea;font-size:25px;font-weight:700;padding:11px;border-top:var(--b);line-height:1.1}
+#dcarta .sotto{display:grid;gap:9px;margin-top:12px}#dcarta .errore{background:var(--paper);border-radius:12px;padding:8px 12px;margin:0}
+.caselle{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px;padding-top:10px}
+#qr svg{display:block;width:min(230px,60vw,44dvh);height:auto;margin:14px auto 0;border:var(--b);border-radius:12px}
+.classifica li{display:flex;gap:10px;align-items:center;padding:10px 12px}.classifica b{margin-left:auto}.classifica li:first-child{background:#f3d06a;font-size:21px}
+.regole h3{font-size:19px;margin-top:16px;color:var(--red)}.regole p,.regole li{font-weight:400;margin-top:5px}.regole ul,.regole ol{padding-left:21px}.regole table{border-collapse:collapse;width:100%;margin-top:6px}.regole td{border:1.500px solid var(--k);text-align:center;padding:3px 0}.regole td:first-child{padding:3px 6px}
+#toast{position:fixed;inset:auto 12px calc(var(--lib) + 16px + env(safe-area-inset-bottom)) 12px;width:auto;max-width:460px;margin:auto;background:var(--k);color:#fff8ea;border:2px solid #fff8ea;border-radius:14px;padding:11px 14px;align-items:center;gap:12px;opacity:0;transform:translateY(16px);transition:.2s}#toast:popover-open{display:flex}#toast.su{opacity:1;transform:none}#toast span{flex:1}#toast button{min-height:44px;font-size:16px;background:none;color:#fff8ea;border-color:#fff8ea}
+@media(min-width:700px){.due{grid-template-columns:1fr 1fr;align-items:start}main{grid-template-columns:1fr 1fr}#ventaglio img{width:210px;left:-105px}#dlib{height:auto;border-radius:18px}.taglio{width:calc(50% - 18px)}#mazzette{display:flex;flex-wrap:wrap}.gruppo{width:50%}.gruppo .taglio{width:calc(100% - 24px)}}
+@media(min-width:1080px){main{grid-template-columns:1.05fr 1fr 1fr}}
+@media(max-height:500px) and (orientation:landscape){:root{--lib:70px}#ventaglio img{top:0}#libretto .tasca{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}#dcarta{width:min(640px,92vw)}.gira .davanti{display:grid;grid-template-columns:1fr 1.2fr;column-gap:8px}.davanti .cima,.davanti .eff{grid-column:1/-1}.davanti img{grid-row:2/4;height:120px}.davanti h2{font-size:23px;margin-top:12px}.davanti .eff{font-size:20px;padding:6px}.davanti p{padding:2px 12px 6px;font-size:16px}#dcarta .sotto{grid-template-columns:1fr 1fr}#casa .copertina{height:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="casa" class="lato" hidden><div class="copertina"><h1>Anienopoli</h1></div>
+  <p>Il tabellone resta sul tavolo. Soldi, contratti e carte li hai qui.</p><p id="cerr" class="errore" role="alert" hidden></p>
+  <div class="due"><section class="x"><form id="fentra"><h2>Entra e gioca</h2>
+    <label for="codice">Codice della partita</label><input id="codice" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <label for="nome1">Il tuo nome</label><input id="nome1" maxlength="14" autocomplete="off" required><button class="green">Entra</button></form></section>
+  <section class="x"><form id="fcrea"><h2>Crea una partita</h2><p style="font-weight:400;margin-top:6px">Giochi anche tu. Gli altri entrano col codice o col QR.</p>
+    <label for="nome2">Il tuo nome</label><input id="nome2" maxlength="14" autocomplete="off" required><button class="navy">Crea la partita</button></form></section></div>
+  <button data-regole style="display:block;margin:16px auto 0">Leggi le regole</button></div>
+
+<div id="gioco" hidden><header class="lato"><h1>Anienopoli</h1><button data-regole>Regole</button><button id="bmenu">Menu</button></header>
+  <div id="rete" role="status" hidden>Connessione persa. Riprovo…</div>
+  <main class="lato" id="corpo"></main>
+  <button id="libretto" aria-label="Apri il libretto dei soldi" hidden><div id="ventaglio"></div><div class="tasca"><span>I tuoi soldi</span><b></b></div></button></div>
+
+<dialog id="dlib" aria-labelledby="ltit"><div class="capo"><h2 id="ltit"></h2><button data-chiudi>Chiudi</button></div><div id="mazzette"></div><div id="paga2"></div></dialog>
+<dialog id="dsoldi" aria-labelledby="ftit"><div class="capo"><h2 id="ftit"></h2><button data-chiudi>Chiudi</button></div><div class="corpo"><form id="fsoldi" novalidate>
+  <div id="fchi"><label id="fchil"></label><div class="scelte" id="fscelte" role="group" aria-labelledby="fchil"></div></div>
+  <label for="importo">Importo in €</label><input id="importo" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off"><div class="scelte" id="fpiu"></div>
+  <label for="motivo">Per cosa (facoltativo)</label><input id="motivo" maxlength="40" autocomplete="off"><p class="errore" role="alert" hidden></p><button id="fok"></button></form></div></dialog>
+<dialog id="dcon" class="con"></dialog><dialog id="dcaselle" aria-labelledby="ctit"><div class="capo"><h2 id="ctit">Dove sei arrivato?</h2><button data-chiudi>Chiudi</button></div><div class="corpo"><div class="caselle" id="lcaselle"></div></div></dialog>
+<dialog id="dcarta"></dialog><dialog id="dasta" class="con" aria-labelledby="atit"></dialog>
+<dialog id="dgen" aria-labelledby="gtit"><div class="capo"><h2 id="gtit"></h2><button data-chiudi>Chiudi</button></div><div class="corpo" id="gcorpo"></div></dialog>
+<div id="toast" popover="manual" role="status"><span></span><button hidden>Annulla</button></div>
+<template id="regole"><div class="regole">
+<h3>Chi vince</h3><p>Dopo l'ultimo giro vince chi ha più ricchezza: soldi, prezzo delle caselle e spesa per case e palazzi. Il conto lo fa il telefono.</p>
+<table><tr><td>Giocatori<td>2<td>3<td>4<td>5<td>6<td>7<td>8<tr><td>Giri<td>20<td>14<td>12<td>10<td>10<td>8<td>8</table>
+<h3>La Banca</h3><p>Non la fa nessuno: è il telefono. Paga, incassa e consegna i contratti da sola. Ogni movimento lo vedono tutti. Se sbagli, puoi annullare il tuo ultimo movimento.</p>
+<h3>All'inizio</h3><p>Tutti hanno 1500 e la pedina sul VIA. I contratti sono tutti della Banca. Comincia chi fa il numero più alto coi dadi: chi ha creato la partita mette i giocatori in ordine, partendo da lui e seguendo il senso orario.</p>
+<h3>Chi gioca e quando</h3><p>Si gioca avanti e indietro: un giro in senso orario, quello dopo al contrario. Chi chiude un giro apre quello dopo. Il telefono dice sempre a chi tocca. Le pedine vanno sempre nello stesso verso.</p>
+<h3>Il tuo turno</h3><ol><li>Tira due dadi e muovi la pedina. Il numero doppio non dà un altro tiro.</li><li>Se arrivi sul VIA o lo superi, tocca «Passo dal VIA» e prendi 200.</li><li>Tocca «Dove sei arrivato?» e scegli la casella: il telefono ti dice cosa fare.</li><li>Se vuoi, costruisci, scambia o vendi contratti.</li><li>Tocca «Fine turno».</li></ol>
+<h3>Comprare</h3><p>Se la casella è libera puoi comprare il contratto. Se non la vuoi va all'asta, che si apre su tutti i telefoni: si parte da 10, si rilancia di almeno 5 e chi resta per ultimo la prende.</p>
+<h3>Affitto e riscatto</h3><p>Se la casella è di un altro paghi l'affitto, anche se lui è in Caserma. Se l'altra casella dello stesso colore è tua, dopo aver pagato puoi comprargliela al doppio del prezzo. Lui non può rifiutare. Vale solo per le caselle colorate.</p>
+<h3>Costruire</h3><p>Con le due caselle dello stesso colore puoi costruire una volta a turno: prima la casa, poi il palazzo. Sulle metro non si costruisce.</p>
+<h3>Caserma</h3><p>Se ti ci mandano non prendi i 200 del VIA. Al turno dopo scegli: paghi 50 e giochi, usi la carta «Esci dalla Caserma» e giochi, oppure salti il turno. Se ci capiti coi dadi sei solo di passaggio.</p>
+<h3>Carte</h3><p>Se una carta ti sposta, fai anche quello che dice la casella dove arrivi.</p>
+<h3>Se finisci i soldi</h3><p>Vendi alla Banca: una casella vale metà del prezzo, case e palazzi metà di quanto li hai pagati. Se non basta sei fallito e la partita finisce subito: gli altri fanno il conto finale.</p></div></template>
+<script src="qrcode.js"></script>
+<script>
+"use strict";
+const API="https://myxczithsflrznhxhmlr.supabase.co",CHIAVE="sb_publishable_icG2Wg6jZzze144ZybKhUg_KAp0upEo";
+const COL=["#7f5236","#79b3cb","#7d5a96","#e08f3c","#b83f2e","#e9bd45","#5a8a42","#2d4570"],SEG=["#d0342c","#2f6c8f","#e9bd45","#3f7a34","#7d5a96","#e08f3c","#3a2a1e","#e58fb0"];
+const C=[null,["Panorama Tiburtina",0,60,"panorama"],["Vaccheria Nardi",0,80,"vaccheria"],["Scuola Scalarini",1,100,"scuola_rossa"],["Scuola Santi",1,120,"scuola_colori"],["La Buca",2,140,"buca"],["Parco dietro la Santi",2,160,"parco_basket"],["I Quadrati",3,180,"quadrati"],["Parco Baden Powell",3,200,"giochi"],["Sisal",4,220,"sisal"],["Bar Centrale",4,240,"centrale"],["Casa del Gelato",5,260,"adrian"],["Strawberry Fields",5,280,"strawberry"],["3 Stelle",6,300,"stelle"],["Pewex",6,320,"pewex"],["Terreni della Cervelletta",7,360,"terreni"],["Castello della Cervelletta",7,400,"castello"],["Metro S.M. del Soccorso",8,150,"soccorso"],["Metro Ponte Mammolo",8,150,"mammolo"]];
+const AFF=[0,10,15,20,25,30,30,35,40,45,50,50,55,60,65,70,80,40,40];
+const ARTE=[0,"rossi","cinghiale","mammolo","auto","barmaia_auto","adrian","condominio","gomma","stelle","bus","zanzara","campana","caserma","pewex","temporale","castello","via","nonna","torta","coppa","caserma","anfiteatro","vaccheria","terreni","scontrino","portafoglio","murales","sisal","pewex","giochi","panorama","regalo"];
+const SPE={via:["VIA!","via"],imp:["Imprevisti","retro_i"],prob:["Probabilità","retro_p"],caserma:["Caserma","caserma"],rossi:["Via Ernesto Rossi","rossi"],anf:["Anfiteatro","anfiteatro"],nonna:["Via Balabanoff","nonna"],gua:["Guardie!","auto"],massini:["Via Massini","massini"],cond:["Condominio","condominio"]};
+const GIRO=["via",1,2,"imp",17,"prob",3,4,"caserma",5,6,"rossi",7,8,"anf",9,10,"nonna",18,11,12,"gua",13,14,"massini","cond",15,16];
+const TAGLI=[500,200,100,50,20,10,5];
+const $=s=>document.querySelector(s),el=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const eur=n=>"€ "+String(n).replace(/\B(?=(\d{3})+$)/g,"."),bello=t=>esc(t).replace(/€ (\d+)/g,(_,n)=>eur(n)),pic=n=>`img/${n}.webp`;
+const chiaro=g=>[1,3,5].includes(g)?"#3a2a1e":"#fff8ea",colG=g=>g===8?"#6b6058":COL[g];
+let S=null,ses=null,occ=false,giro=0,timer,ultimo=0,cartaDopo=null,F=null,scelte={},conAp=null,turnoPrima=null;
+const leggi=()=>{try{return JSON.parse(localStorage.getItem("anienopoli2"))}catch{return ses}},salva=x=>{ses=x;try{x?localStorage.setItem("anienopoli2",JSON.stringify(x)):localStorage.removeItem("anienopoli2")}catch{}};
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+async function rpc(nome,dati,prove=1){for(let i=0;;i++){let r,j;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{r=await fetch(API+"/rest/v1/rpc/"+nome,{method:"POST",headers:{apikey:CHIAVE,"Content-Type":"application/json"},body:JSON.stringify(dati),signal:c.signal});j=await r.json().catch(()=>null)}finally{clearTimeout(t)}if(r.status>=500)throw 0}
+  catch{if(i+1<prove){await new Promise(k=>setTimeout(k,700*(i+1)));continue}const e=new Error("Non riesco a collegarmi. Controlla internet e riprova.");e.rete=1;throw e}
+  if(!r.ok){const e=new Error(j&&j.code==="P0001"?j.message:"Qualcosa non ha funzionato. Riprova.");e.fuori=e.message==="FUORI";throw e}return j}}
+const chiudiTutti=()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+function fuori(m){salva(null);S=null;clearTimeout(timer);chiudiTutti();casa(m)}
+async function az(nome,dati={},err){if(occ||!ses)return null;occ=true;document.querySelectorAll("button").forEach(b=>{if(!b.disabled){b.disabled=true;b.dataset.occ=1}});if(err)err.hidden=true;
+  try{const r=await rpc("ap_azione",{p_codice:ses.codice,p_segreto:ses.segreto,p_azione:nome,p_dati:dati,p_op:uuid()},4);aggiorna(r.stato,true);return r}
+  catch(e){if(e.fuori){fuori("Non sei più in questa partita.");return null}if(err){err.textContent=bello(e.message).replace(/&#39;/g,"’");err.hidden=false;err.scrollIntoView({block:"nearest"})}else toast(e.message);return null}
+  finally{occ=false;document.querySelectorAll("[data-occ]").forEach(b=>{b.disabled=false;delete b.dataset.occ})}}
+async function controlla(){clearTimeout(timer);const g=++giro;if(!ses||!S)return;
+  if(!document.hidden)try{const r=await rpc("ap_stato",{p_codice:ses.codice,p_segreto:ses.segreto,p_v:S.v});if(g!==giro)return;el("rete").hidden=true;if(r)aggiorna(r)}catch(e){if(g!==giro)return;if(e.fuori)return fuori("Non sei più in questa partita.");el("rete").hidden=false}
+  timer=setTimeout(controlla,document.hidden?6000:1500)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)controlla()});
+const io=()=>S.giocatori.find(g=>g.id===S.io),gio=i=>S.giocatori.find(g=>g.id===i),prop=c=>S.prop.find(p=>p.c===c),coppia=c=>C.findIndex((x,i)=>x&&i!==c&&x[1]===C[c][1]);
+function aggiorna(n,mio){if(!n||!ses||n.codice!==ses.codice||(S&&n.v<S.v))return;
+  if(S&&!mio){const nv=n.mov.filter(m=>m.id>ultimo&&(m.autore===null||m.autore!==n.io));if(nv.length)toast(bello(nv[0].testo),null,true)}
+  if(S&&n.tocca===n.io&&n.io&&S.tocca!==n.tocca){toast("Tocca a te!");try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch{}}
+  S=n;ultimo=Math.max(ultimo,n.mov[0]?.id||0);disegna()}
+
+/* ---- schermate ---- */
+const mini=(c,ex="")=>{const x=C[c],p=prop(c);return`<button class="mini ${ex}" data-con="${c}"><u style="background:${colG(x[1])}"></u><img src="${pic(x[3])}" alt=""><span>${x[0]}</span>${p&&p.liv?`<em>${p.liv===1?"casa":"palazzo"}</em>`:""}</button>`};
+function pezzoTurno(){if(S.fase!=="gioco")return"";const t=gio(S.tocca),n=S.giocatori.length,mio=S.tocca===S.io,g=Math.floor(S.turno/n)+1;
+  return`<section class="x turno ${mio?"mio":""}"><div><strong>${mio?"Tocca a te":"Tocca a "+esc(t.nome)}</strong>Giro ${g} di ${S.giri}${g===S.giri?", è l’ultimo":""}</div>${mio||S.banca?`<button data-fine="${S.turno}">${mio?"Fine turno":"Salta"}</button>`:""}</section>`}
+function pezzoRichieste(){return S.richieste.map(r=>{const d=gio(r.da),q=gio(r.a),perMe=r.a===S.io,mo=r.motivo?" · "+esc(r.motivo):"";if(!d||!q)return"";const n=r.c?C[r.c][0]:"";
+  const t=r.tipo==="soldi"?(perMe?`<strong>${esc(d.nome)}</strong> ti chiede <strong>${eur(r.importo)}</strong>${mo}`:`Hai chiesto ${eur(r.importo)} a ${esc(q.nome)}${mo}`):perMe?`<strong>${esc(d.nome)}</strong> ti ${r.importo?`vende <strong>${n}</strong> a <strong>${eur(r.importo)}</strong>`:`regala <strong>${n}</strong>`}`:`Hai offerto ${n} a ${esc(q.nome)} per ${eur(r.importo)}`;
+  return perMe?`<div class="x avviso"><p>${t}</p><div><button class="green" data-ok="${r.id}">${r.tipo==="soldi"?"Paga":"Accetta"}</button><button data-no="${r.id}">Rifiuta</button></div></div>`:`<div class="x avviso mia"><p>${t}. Aspetti la risposta.</p><button data-no="${r.id}">Ritira</button></div>`}).join("")}
+const pezzoAsta=()=>S.asta?`<button class="x avviso" style="min-height:62px;font-size:20px;width:100%" data-asta>Asta in corso: ${C[S.asta.c][0]}</button>`:"";
+const pezzoMov=()=>{const u=S.mov.find(m=>m.soldi&&!m.annullato);return`<section><h2>Movimenti</h2><ul class="righe x" id="mov">${S.mov.slice(0,20).map(m=>`<li class="${m.annullato&&!m.testo.startsWith("Annullato")?"no":""}"><span>${bello(m.testo)}</span>${m===u&&m.autore===S.io&&S.fase!=="attesa"?`<button data-annulla="${m.id}">Annulla</button>`:""}</li>`).join("")}</ul></section>`};
+const conti=g=>S.prop.filter(p=>p.g===g.id).length;
+const pezzoGioc=()=>`<section><h2>Giocatori</h2><ul class="righe x">${S.giocatori.map(g=>{const n=conti(g);return`<li><button class="gioc" data-gioc="${g.id}"><i style="background:${SEG[g.colore]}"></i><span>${esc(g.nome)}${g.id===S.io?" (tu)":""}<small>${n===1?"1 contratto":n+" contratti"}</small></span><b>${eur(g.soldi)}</b></button></li>`}).join("")}</ul></section>`;
+function vistaLobby(){const n=S.giocatori.length;
+  return`<div class="col"><section class="x lob"><h2>${S.banca?"Fai entrare gli altri":"Sei dentro"}</h2><div id="qr"></div><p class="cod">${S.codice}</p><p style="font-weight:400">Inquadrate il QR oppure scrivete il codice.</p><button class="navy" data-condividi>Condividi il link</button></section></div>
+  <div class="col"><section class="x"><div class="lob" style="padding-bottom:6px"><h2>${n===1?"1 giocatore":n+" giocatori"} su 8</h2><p style="font-weight:400">${S.banca?"Mettili in ordine: primo chi comincia, poi in senso orario.":"La partita la fa iniziare chi l’ha creata."}</p></div><ul class="righe" style="border-top:2px solid">${S.giocatori.map((g,i)=>`<li class="gb"><div class="testa"><i class="pal" style="background:${SEG[g.colore]}"></i>${esc(g.nome)}${g.id===S.io?" (tu)":""}${S.banca?`<span class="ord"><button data-su="${i}" aria-label="Sposta su ${esc(g.nome)}" ${i?"":"disabled"}>↑</button><button data-su="${i+1}" aria-label="Sposta giù ${esc(g.nome)}" ${i<n-1?"":"disabled"}>↓</button></span>`:""}</div></li>`).join("")}</ul></section>${S.banca?`<button class="green" style="min-height:62px;font-size:22px" data-inizia ${n<2?"disabled":""}>${n<2?"Servono almeno 2 giocatori":"Inizia la partita"}</button>`:""}</div>`}
+function vistaGioco(){const m=io(),miei=S.prop.filter(p=>p.g===m.id).map(p=>p.c).sort((a,b)=>C[a][1]-C[b][1]||a-b),t=S.tocca===S.io;
+  return`<div class="col">${pezzoTurno()}${pezzoAsta()}${pezzoRichieste()}
+  <button class="navy" style="min-height:64px;font-size:22px" data-dove>Dove sei arrivato?</button>
+  <section class="mazzi" aria-label="Mazzi"><button class="mazzo" id="mi" data-pesca="i" ${t||S.carta?.mazzo==="i"?"":"disabled"}><i></i><span>${S.carta?.mazzo==="i"?"Riapri la carta":"Imprevisti"}</span></button><button class="mazzo" id="mp" data-pesca="p" ${t||S.carta?.mazzo==="p"?"":"disabled"}><i></i><span>${S.carta?.mazzo==="p"?"Riapri la carta":"Probabilità"}</span></button></section>
+  <section class="tasti"><button data-incassa="via" ${t?"":"disabled"}>Passo dal VIA <b>+200</b></button><button data-pagabanca="50" data-mot="Uscita dalla Caserma">Esco dalla Caserma <b>−50</b></button><button class="red" data-apri="paga">Paga</button><button data-apri="chiedi">Chiedi soldi</button></section>
+  ${S.mano.map(c=>`<div class="x avviso mia"><p style="font-size:18px">Esci dalla Caserma</p><button data-usa="${c.id}">Usa la carta</button></div>`).join("")}</div>
+  <div class="col"><section><h2>I tuoi contratti</h2>${miei.length?`<div class="miei">${miei.map(c=>mini(c)).join("")}</div>`:'<p style="font-weight:400;margin-top:4px">Ancora nessuno. Li compri quando capiti su una casella libera.</p>'}</section>${pezzoGioc()}</div><div class="col">${pezzoMov()}</div>`}
+function vistaFine(){const l=[...S.giocatori].sort((a,b)=>b.ricchezza-a.ricchezza||conti(b)-conti(a));
+  return`<div class="col"><section class="x"><div class="lob"><img src="${pic("coppa")}" alt="" style="width:170px"><h2 style="font-size:30px">Ha vinto ${esc(l[0].nome)}!</h2></div><ul class="righe classifica" style="border-top:2px solid;margin:0">${l.map((g,i)=>`<li>${i+1}. ${esc(g.nome)}<b>${eur(g.ricchezza)}</b></li>`).join("")}</ul></section><p style="font-weight:400">Soldi, prezzo dei contratti e spesa per case e palazzi. A pari ricchezza vince chi ha più contratti.</p>${S.banca?'<button class="navy" data-conf="riparti">Nuova partita con gli stessi giocatori</button>':""}</div><div class="col">${pezzoGioc()}</div><div class="col">${pezzoMov()}</div>`}
+let ultimoHtml="";
+function disegna(){el("casa").hidden=true;el("gioco").hidden=false;const m=io(),gioca=S.fase==="gioco";
+  const lib=m&&gioca;const h=S.fase==="attesa"?vistaLobby():S.fase==="fine"?vistaFine():vistaGioco();
+  if(h!==ultimoHtml){el("corpo").innerHTML=ultimoHtml=h;if(S.fase==="attesa")disegnaQR(el("qr"),linkInv())}
+  document.body.classList.toggle("lib",!!lib);el("libretto").hidden=!lib;document.documentElement.style.setProperty("--lib",lib?"":"0px");if(lib)ventaglio();
+  if(el("dlib").open)mazzette();if(conAp&&el("dcon").open)contratto(conAp);
+  asta();
+  if(!S.carta){cartaDopo=null;if(el("dcarta").open)el("dcarta").close()}else if(!el("dcarta").open&&cartaDopo!==S.carta.id)carta()}
+
+/* ---- libretto ---- */
+function tagli(n){const q={};let r=n;for(const t of[5,10,20,50,100,200]){const k=t<=20?2:2;q[t]=0;if(r>=t*k){q[t]=k;r-=t*k}else{const j=Math.floor(r/t);q[t]=0;break}}
+  for(const t of TAGLI){const k=Math.floor(r/t);q[t]=(q[t]||0)+k;r-=k*t}return TAGLI.filter(t=>q[t]).map(t=>[t,q[t]])}
+let ventPrima=null;
+function ventaglio(){const m=io(),b=$("#libretto .tasca b");b.textContent=eur(m.soldi);if(ventPrima===m.soldi)return;ventPrima=m.soldi;
+  const n=tagli(m.soldi).flatMap(([t,q])=>Array(Math.min(q,2)).fill(t)).reverse(),k=n.length,pw=Math.min(62,innerWidth*.13);
+  el("ventaglio").innerHTML=n.map((t,i)=>{const p=k>1?i/(k-1)-.5:0;return`<img src="${pic("b"+t)}" alt="" style="transform:rotate(${p*pw}deg)">`}).join("")}
+function mazzette(){const m=io();if(!m)return;const l=tagli(m.soldi);el("ltit").textContent="Hai "+eur(m.soldi);for(const t in scelte){const d=l.find(x=>x[0]==t);if(!d)delete scelte[t];else scelte[t]=Math.min(scelte[t],d[1])}
+  el("mazzette").innerHTML=l.length?l.map(([t,q])=>{const s=scelte[t]||0;return`<div class="gruppo"><button class="taglio ${s?"on":""}" data-nota="${t}" aria-label="${eur(t)}, ne hai ${q}, scelte ${s}"><img src="${pic("b"+t)}" alt="">${`<span class="quante">× ${q}</span>`}${s?`<span class="scelte_">${s===1?"1 scelta":s+" scelte"}</span>`:""}</button>${s?`<button class="togli_" data-meno="${t}" style="left:22px">Togline una</button>`:""}</div>`}).join(""):'<p style="color:#fff8ea;padding:20px">Il libretto è vuoto.</p>';
+  const tot=Object.entries(scelte).reduce((a,[t,q])=>a+t*q,0);
+  el("paga2").innerHTML=tot?`<p>Hai scelto <b>${eur(tot)}</b>. A chi li dai?</p><p class="errore" role="alert" hidden style="margin-top:0"></p><div><button class="navy" data-versa="">Banca</button>${S.giocatori.filter(g=>g.id!==S.io).map(g=>`<button data-versa="${g.id}">${esc(g.nome)}</button>`).join("")}</div>`:"<p style='margin:0'>Tocca le banconote per scegliere quanto pagare.</p>"}
+el("libretto").onclick=()=>{scelte={};mazzette();el("dlib").showModal();el("dlib").scrollTop=0};
+
+/* ---- contratto ---- */
+function contratto(c){conAp=c;const x=C[c],g=x[1],p=prop(c),al=coppia(c),pa=prop(al),mio=p&&p.g===S.io,d=el("dcon"),a=AFF[c],gioca=S.fase==="gioco"&&S.io,riga=!p?-1:g===8?(pa&&pa.g===p.g?1:0):p.liv?p.liv+1:pa&&pa.g===p.g?1:0;
+  const righe=g===8?[["Affitto",a],["Con tutte e due le metro",a*2]]:[["Affitto",a],["Con la coppia",a*2],["Con la casa",a*4],["Con il palazzo",a*6]];let b="";
+  if(gioca){const turno=S.tocca===S.io,no=turno?"":"disabled";if(!p)b=`<button class="green" data-a="compra" ${no}>Compra a ${eur(x[2])}</button><button data-a="asta" ${no}>Non la compro: vai all’asta</button>${turno?"":"<p>Puoi comprarla solo nel tuo turno.</p>"}`;
+    else if(mio){const cop=pa&&pa.g===S.io,ct=S.tocca===S.io,me=io();if(g<8&&p.liv<2)b+=`<button class="green" data-a="costruisci" ${cop&&ct&&!me.costruito?"":"disabled"}>${p.liv?"Costruisci il palazzo":"Costruisci la casa"}: ${eur(x[2]/2)}</button>${cop?(!ct?"<p>Puoi costruire solo nel tuo turno.</p>":me.costruito?"<p>Hai già costruito in questo turno.</p>":""):`<p>Per costruire ti serve anche ${C[al][0]}.</p>`}`;
+      b+=`<button data-a="vendi">${p.liv?(p.liv===2?"Vendi il palazzo":"Vendi la casa")+" alla Banca: "+eur(Math.floor(x[2]/4)):"Rivendi alla Banca: "+eur(x[2]/2)}</button>`;
+      if(!p.liv&&!(pa&&pa.liv))b+=`<label for="offa">Vendilo a un altro giocatore</label><select id="offa">${S.giocatori.filter(q=>q.id!==S.io).map(q=>`<option value="${q.id}">${esc(q.nome)}</option>`).join("")}</select><div class="asta"><input id="offp" inputmode="numeric" maxlength="5" placeholder="Prezzo" aria-label="Prezzo"><button data-a="offri">Offri</button></div>`}
+    else{b=`<button class="red" data-a="affitto">Paga ${eur(p.aff)} di affitto a ${esc(gio(p.g).nome)}</button>`;if(g<8&&pa&&pa.g===S.io)b+=`<button class="navy" data-a="riscatto" ${no}>Riscatta a ${eur(x[2]*2)}</button><p>Prima paga l’affitto. ${esc(gio(p.g).nome)} non può rifiutare.</p>`}}
+  const att=document.activeElement?.id;if(d.open&&["offp","offa"].includes(att))return;
+  d.innerHTML=`<div class="fascia" style="background:${colG(g)};color:${chiaro(g)}"><h2>${x[0]}</h2><button data-chiudi>Chiudi</button></div><img class="foto" src="${pic(x[3])}" alt=""><div class="corpo"><p class="chi" style="margin-top:6px">${!p?`Libero. Costa <b>${eur(x[2])}</b>`:mio?"È tuo":"È di <b>"+esc(gio(p.g).nome)+"</b>"}</p><table>${righe.map(([n,v],i)=>`<tr class="${i===riga?"ora":""}"><td>${n}<td>${eur(v)}`).join("")}</table><p style="margin:0;font-weight:400">In coppia con ${C[al][0]}</p>${b}<p class="errore" role="alert" hidden></p></div>`;
+  if(!d.open){d.showModal();d.scrollTop=0}}
+el("dcon").addEventListener("close",()=>conAp=null);
+el("dcon").addEventListener("click",async e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;const c=conAp,er=$("#dcon .errore"),d={c};if(a==="offri"){d.importo=el("offp").value.trim();d.a=el("offa").value}
+  if("importo"in d&&!/^\d+$/.test(d.importo)){er.textContent="Scrivi il prezzo.";er.hidden=false;return}document.activeElement?.blur();
+  const nr=S.richieste.length,r=await az(a,d,er);if(!r)return;if(a==="affitto"&&C[c][1]<8&&prop(coppia(c))?.g===S.io){fatto(r);return}el("dcon").close();el("dcaselle").close();if(a==="offri")toast("Offerta mandata.");else if(a!=="asta")fatto(r)});
+
+/* ---- caselle ---- */
+el("lcaselle").innerHTML=GIRO.map(k=>typeof k==="number"?`<button class="mini" data-con="${k}"><u style="background:${colG(C[k][1])}"></u><img src="${pic(C[k][3])}" alt="" loading="lazy"><span>${C[k][0]}</span></button>`:`<button class="mini" data-spe="${k}"><u style="background:#d8c79c"></u><img src="${pic(SPE[k][1])}" alt="" loading="lazy"><span>${SPE[k][0]}</span></button>`).join("");
+const TESTI={via:["Prendi 200 dalla Banca.","Prendi 200",()=>az("incassa",{cosa:"via"},gerr())],rossi:["Hai lasciato la macchina in doppia fila.","Paga 50",()=>az("paga",{a:null,importo:"50",motivo:"Via Ernesto Rossi"},gerr())],cond:["È arrivata la rata del condominio.","Paga 100",()=>az("paga",{a:null,importo:"100",motivo:"Condominio"},gerr())],nonna:["Sei passato da nonnina.","Prendi 50",()=>az("incassa",{cosa:"nonna"},gerr())],anf:["Hai dato spettacolo.","Prendi 10 da ognuno",()=>az("anfiteatro",{},gerr())],caserma:["Sei solo di passaggio. Non devi fare niente.","Ho capito",()=>true],gua:["Metti la pedina in Caserma. Se passi dal VIA non prendi niente.","Ho capito",()=>true],massini:["Scorciatoia: ritira i dadi e vai avanti.","Ho capito",()=>true]};
+const gerr=()=>$("#gcorpo .errore");
+function gen(tit,h){el("gtit").textContent=tit;el("gcorpo").innerHTML=h;if(!el("dgen").open)el("dgen").showModal();el("dgen").scrollTop=0}
+function speciale(k){if(k==="imp"||k==="prob"){el("dcaselle").close();pesca(k==="imp"?"i":"p");return}const[t,b,f]=TESTI[k];gen(SPE[k][0],`<img src="${pic(SPE[k][1])}" alt="" style="display:block;width:min(100%,330px);height:min(210px,30dvh);object-fit:contain;margin:10px auto 0"><p style="text-align:center;font-size:20px">${t}</p><p class="errore" role="alert" hidden></p><button class="${b.startsWith("Paga")?"red":"green"}" id="sok">${b}</button>`);
+  el("sok").onclick=async()=>{const r=await f();if(r){el("dgen").close();el("dcaselle").close();if(r.stato)fatto(r)}}}
+function pesca(m){if(S.carta)return S.carta.mazzo===m?carta():toast("Prima chiudi la carta che hai pescato.");az("pesca",{mazzo:m})}
+function carta(){const c=S.carta,d=el("dcarta"),i=c.mazzo==="i",col=i?"var(--red)":"var(--blue)",ps=c.importo<0,t=c.tipo==="tieni"?"Tieni la carta":c.tipo==="testo"?"Fatto":ps?(c.tipo==="ognuno"?`Paga ${eur(-c.importo*(S.giocatori.length-1))} in tutto`:"Paga"):"Prendi i soldi";
+  d.innerHTML=`<div class="gira"><div class="davanti"><div class="cima" style="background:${col}">${i?"Imprevisti":"Probabilità"}</div><img src="${pic(ARTE[c.id])}" alt=""><h2>${esc(c.titolo)}</h2><p>${esc(c.testo)}</p><div class="eff" style="background:${col}">${esc(c.effetto)}</div></div><div class="dietro" aria-hidden="true"><i style="background-image:url(${pic(i?"retro_i":"retro_p")})"></i><b style="background:${col}">${i?"Imprevisti":"Probabilità"}</b></div></div><div class="sotto"><p class="errore" role="alert" hidden></p><button class="${ps?"red":"green"}" id="cok">${t}</button>${ps?'<button id="cdopo">Prima recupero i soldi</button>':""}</div>`;if(!d.open)d.showModal()}
+el("dcarta").addEventListener("cancel",()=>{if(S?.carta)cartaDopo=S.carta.id});
+el("dcarta").addEventListener("click",async e=>{if(e.target.id==="cok"){const r=await az("chiudi",{},$("#dcarta .errore"));if(r)fatto(r)}if(e.target.id==="cdopo"){cartaDopo=S.carta.id;el("dcarta").close();toast("Vendi qualcosa, poi riapri la carta dal mazzo.")}});
+
+/* ---- asta ---- */
+let astaVista=null,astaDa=0,astaFirma="",astaT;
+function asta(forza){const a=S.asta,d=el("dasta");clearTimeout(astaT);if(!a){astaVista=null;astaFirma="";if(d.open)d.close();return}
+  const firma=JSON.stringify([a.ora,a.importo,a.passati]);if(firma!==astaFirma){astaFirma=firma;astaDa=Date.now()}
+  if(!d.open&&!forza&&astaVista===a.c)return;const x=C[a.c],me=io(),passato=a.passati.includes(S.io),mia=a.chi===S.io,min=Math.max(10,a.importo+5),manca=20500-(Date.now()-astaDa),of=a.importo?[a.importo+5,a.importo+10,a.importo+20,a.importo+50,a.importo+100]:[10,20,50,100,150],puo=S.tocca===S.io||S.banca;
+  d.innerHTML=`<div class="fascia" style="background:${colG(x[1])};color:${chiaro(x[1])}"><h2 id="atit">Asta: ${x[0]}</h2><button data-nascondi>Nascondi</button></div><img class="foto" src="${pic(x[3])}" alt="" style="height:min(150px,20dvh)"><div class="corpo"><p style="text-align:center;margin:0">Prezzo normale ${eur(x[2])}, affitto ${eur(AFF[a.c])}</p>
+  <p style="text-align:center;font-size:44px;font-weight:700;line-height:1.1">${a.importo?eur(a.importo):"Si parte da € 10"}</p><p style="text-align:center;margin:2px 0 10px">${a.chi?(mia?"L’offerta più alta è la tua":"Offerta di <b>"+esc(gio(a.chi)?.nome||"")+"</b>"):"Ancora nessuna offerta"}</p>
+  ${passato?'<p style="text-align:center">Hai lasciato l’asta.</p>':mia?'<p style="text-align:center">Aspetta gli altri.</p>':`<div class="scelte" style="justify-content:center">${of.map(n=>`<button class="green" data-ril="${n}" ${n>me.soldi?"disabled":""}>${eur(n)}</button>`).join("")}</div><button class="red" data-lascia>Lascio</button><p style="text-align:center">Hai ${eur(me.soldi)}</p>`}
+  <p class="errore" role="alert" hidden></p><div class="scelte" style="justify-content:center;margin-top:12px;font-size:16px">${S.giocatori.map(g=>`<span style="opacity:${a.passati.includes(g.id)?.45:1};${a.passati.includes(g.id)?"text-decoration:line-through":""}"><i class="pal" style="background:${SEG[g.colore]};width:15px;height:15px;vertical-align:-1px"></i> ${esc(g.nome)}</span>`).join("")}</div>${puo?`<button data-batti ${manca>0?"disabled":""}>${manca>0?"Chiudi l’asta (dopo 20 secondi senza offerte)":"Chiudi l’asta"}</button>`:""}</div>`;
+  if(!d.open){d.showModal();d.scrollTop=0}astaVista=a.c;if(puo&&manca>0)astaT=setTimeout(()=>S?.asta&&d.open&&asta(),manca)}
+el("dasta").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const er=$("#dasta .errore");if("nascondi"in b.dataset)el("dasta").close();if(b.dataset.ril)await az("rilancia",{importo:b.dataset.ril},er);if("lascia"in b.dataset)await az("passa",{},er);if("batti"in b.dataset)await az("batti",{},er)});
+
+/* ---- soldi ---- */
+let tt;function toast(h,ann,gia){const t=el("toast"),b=t.querySelector("button");t.querySelector("span")[gia?"innerHTML":"textContent"]=h;b.hidden=!ann;b.onclick=()=>{t.classList.remove("su");az("annulla",{id:ann})};try{if(t.matches(":popover-open"))t.hidePopover();t.showPopover()}catch{}
+  requestAnimationFrame(()=>t.classList.add("su"));clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove("su");setTimeout(()=>{try{if(!t.classList.contains("su"))t.hidePopover()}catch{}},250)},ann?6000:4000)}
+function fatto(r){const m=r.stato.mov[0];if(m)toast(bello(m.testo),m.soldi&&!m.annullato&&m.autore===r.stato.io?m.id:null,true)}
+function apri(tipo,a){F={tipo,a};el("ftit").textContent=tipo==="paga"?"Paga":"Chiedi soldi a un giocatore";el("fchil").textContent=tipo==="paga"?"A chi":"A chi li chiedi";el("importo").value=el("motivo").value="";$("#dsoldi .errore").hidden=true;sc();tok();el("dsoldi").showModal()}
+function sc(){el("fscelte").innerHTML=(F.tipo==="paga"?[{id:null,nome:"Banca"}]:[]).concat(S.giocatori.filter(g=>g.id!==S.io)).map(g=>`<button type="button" data-chi="${g.id??""}" aria-pressed="${F.a===g.id}">${esc(g.nome)}</button>`).join("")}
+el("fpiu").innerHTML=[5,10,20,50,100,500].map(n=>`<button type="button" data-piu="${n}">+${n}</button>`).join("")+'<button type="button" data-piu="0">Azzera</button>';
+const imp=()=>+el("importo").value.replace(/\D/g,"")||0;function tok(){const n=imp(),v={paga:"Paga",chiedi:"Chiedi"}[F.tipo];el("fok").textContent=n?v+" "+eur(n):v;el("fok").className={paga:"red",chiedi:"navy"}[F.tipo]}
+el("importo").oninput=()=>{el("importo").value=el("importo").value.replace(/\D/g,"");tok()};
+el("fsoldi").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;if("chi"in d){F.a=d.chi||null;sc()}if("piu"in d){el("importo").value=+d.piu?Math.min(99995,imp()+ +d.piu):"";tok()}});
+el("fsoldi").onsubmit=async e=>{e.preventDefault();const er=$("#dsoldi .errore"),no=t=>{er.textContent=t;er.hidden=false};if(F.a===undefined)return no("Scegli prima a chi.");if(!imp())return no("Scrivi un importo.");const r=await az(F.tipo,{a:F.a??null,importo:String(imp()),motivo:el("motivo").value},er);if(r){el("dsoldi").close();F.tipo==="chiedi"?toast("Richiesta mandata."):fatto(r)}};
+
+/* ---- tocchi ---- */
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if("chiudi"in d)return b.closest("dialog").close();if("regole"in d)return gen("Regole",el("regole").innerHTML);
+  if(!S)return;
+  if(d.fine)az("turno",{t:+d.fine});if("inizia"in d)az("inizia");if("condividi"in d)condividi(linkInv());
+  if(d.su){const i=+d.su,l=S.giocatori.map(g=>g.id);[l[i-1],l[i]]=[l[i],l[i-1]];az("ordina",{ids:l})}
+  if("dove"in d){el("dcaselle").showModal();el("dcaselle").scrollTop=0}if(d.con)contratto(+d.con);if(d.spe)speciale(d.spe);if(d.pesca)pesca(d.pesca);
+  if(d.incassa){const r=await az("incassa",{cosa:d.incassa});if(r)fatto(r)}if("asta"in d)asta(true);if(d.pagabanca){const r=await az("paga",{a:null,importo:d.pagabanca,motivo:d.mot});if(r)fatto(r)}
+  if(d.apri)apri(d.apri);
+  if(d.ok){const r=await az("rispondi",{id:d.ok,ok:true});if(r)fatto(r)}if(d.no)az("rispondi",{id:d.no,ok:false});if(d.usa)az("usa",{id:d.usa});if(d.annulla)az("annulla",{id:d.annulla});
+  if(d.nota){const q=tagli(io().soldi).find(x=>x[0]==d.nota)[1];if((scelte[d.nota]||0)<q)scelte[d.nota]=(scelte[d.nota]||0)+1;mazzette();document.querySelectorAll("#mazzette img").forEach(i=>i.style.animation="none")}
+  if(d.meno){scelte[d.meno]--;if(!scelte[d.meno])delete scelte[d.meno];mazzette();document.querySelectorAll("#mazzette img").forEach(i=>i.style.animation="none")}
+  if("versa"in d){const tot=Object.entries(scelte).reduce((a,[t,q])=>a+t*q,0),r=await az("paga",{a:d.versa||null,importo:String(tot)},$("#paga2 .errore"));if(r){scelte={};el("dlib").close();fatto(r)}}
+  if(d.gioc)scheda(d.gioc);if(d.conf)conferma(d.conf)});
+function scheda(i){const g=gio(i),l=S.prop.filter(p=>p.g===i).map(p=>p.c).sort((a,b)=>C[a][1]-C[b][1]);gen(g.nome,`<p style="font-size:20px">Ha <b>${eur(g.soldi)}</b>${g.carte?` e ${g.carte===1?"una carta":g.carte+" carte"} «Esci dalla Caserma»`:""}.</p>${l.length?`<div class="miei">${l.map(c=>mini(c)).join("")}</div>`:"<p>Nessun contratto.</p>"}${S.io&&i!==S.io&&S.fase==="gioco"?'<button class="red" id="sp">Paga</button><button id="sc">Chiedi soldi</button>':""}`);
+  if(el("sp")){el("sp").onclick=()=>{el("dgen").close();apri("paga",i)};el("sc").onclick=()=>{el("dgen").close();apri("chiedi",i)}}}
+const base=()=>location.href.split(/[?#]/)[0],linkInv=()=>base()+"?p="+S.codice;
+function disegnaQR(n,l){const q=qrcode(0,"M");q.addData(l);q.make();n.innerHTML=q.createSvgTag({scalable:true,margin:2})}
+async function condividi(l){try{if(navigator.share)await navigator.share({title:"Anienopoli",url:l});else{await navigator.clipboard.writeText(l);toast("Link copiato.")}}catch(e){if(e.name!=="AbortError")toast(l)}}
+function linkDi(tit,l,t){gen(tit,`<div id="qr"></div><p>${t}</p><button class="navy" id="lc">Condividi il link</button>`);disegnaQR($("#gcorpo #qr"),l);el("lc").onclick=()=>condividi(l)}
+el("bmenu").onclick=()=>{const al=S.giocatori.filter(g=>g.id!==S.io);gen("Menu",`${S.fase==="attesa"?"":'<button id="m1">Mostra il codice della partita</button>'}<button id="m2">Il mio link per rientrare</button>${S.banca?`${al.length?`<label for="msel">Un giocatore</label><select id="msel">${al.map(g=>`<option value="${g.id}">${esc(g.nome)}</option>`).join("")}</select><button id="m3">Fallo rientrare da un altro telefono</button><button id="m4">Toglilo dalla partita</button>`:""}${S.fase==="gioco"?'<label>Partita</label><button data-conf="fine">Chiudi e fai il conto finale</button><button data-conf="riparti">Ricomincia da capo</button>':""}`:""}${S.io&&S.fase==="gioco"?'<button data-conf="fallito">Sono fallito</button>':""}<button data-conf="via">Esci da questo telefono</button>`);
+  if(el("m1"))el("m1").onclick=()=>linkDi("Codice "+S.codice,linkInv(),"Chi non è ancora dentro può entrare solo prima dell’inizio.");
+  if(el("m2"))el("m2").onclick=()=>linkDi("Il tuo link",base()+"?p="+S.codice+"#r="+ses.segreto,"Serve se cambi telefono o si scarica. Tienilo per te: chi lo apre gioca al posto tuo.");
+  if(el("m3"))el("m3").onclick=async()=>{const g=gio(el("msel").value),r=await az("rientro",{a:g.id});if(r)linkDi("Rientro di "+g.nome,base()+"?p="+S.codice+"#r="+r.segreto,esc(g.nome)+" deve aprirlo dal nuovo telefono. Quello vecchio è stato scollegato.")};
+  if(el("m4"))el("m4").onclick=()=>conferma("togli",el("msel").value)};
+function conferma(k,a){const T={fine:["La partita finisce adesso e si fa il conto finale.","Chiudi la partita"],riparti:["Tutti tornano a 1500, i contratti alla Banca e i mazzi si rimescolano.","Ricomincia"],fallito:["La partita finisce subito per tutti e gli altri fanno il conto finale.","Sono fallito"],via:["Per rientrare ti serve il tuo link: lo trovi nel menu, salvalo prima di uscire.","Esci"],togli:[a?`I soldi di ${esc(gio(a).nome)} spariscono e i suoi contratti tornano alla Banca.`:"","Toglilo"]}[k];
+  gen("Sei sicuro?",`<p>${T[0]}</p><button class="red" id="si">${T[1]}</button><button data-chiudi>Torna indietro</button>`);el("si").onclick=async()=>{if(k==="via")return fuori();if(await az(k,k==="togli"?{a}:{}))el("dgen").close()}}
+
+/* ---- ingresso ---- */
+function casa(m){el("gioco").hidden=true;el("casa").hidden=false;document.body.classList.remove("lib");ultimoHtml="";el("cerr").hidden=!m;el("cerr").textContent=m||"";const p=new URLSearchParams(location.search).get("p");if(p)el("codice").value=p.toUpperCase().slice(0,5)}
+async function dentro(f,nome,dati){const b=f.querySelector("button");b.disabled=true;try{const r=await rpc(nome,dati);ultimo=r.stato.mov[0]?.id||0;S=null;ventPrima=null;salva({codice:r.stato.codice,segreto:r.segreto});history.replaceState(null,"",base()+"?p="+r.stato.codice);aggiorna(r.stato,true);scrollTo(0,0);controlla()}catch(e){casa(e.message);scrollTo(0,0)}finally{b.disabled=false}}
+el("fentra").onsubmit=e=>{e.preventDefault();dentro(e.target,"ap_entra",{p_codice:el("codice").value,p_nome:el("nome1").value})};
+el("fcrea").onsubmit=e=>{e.preventDefault();dentro(e.target,"ap_crea",{p_nome:el("nome2").value})};
+(async()=>{const p=(new URLSearchParams(location.search).get("p")||"").toUpperCase(),r=/r=([0-9a-f-]{36})/.exec(location.hash);if(p&&r){salva({codice:p,segreto:r[1]});history.replaceState(null,"",base()+"?p="+p)}
+  ses=leggi();if(!ses||(p&&p!==ses.codice)){ses=null;return casa()}
+  for(;;){try{const st=await rpc("ap_stato",{p_codice:ses.codice,p_segreto:ses.segreto,p_v:0});aggiorna(st,true);controlla();return}catch(e){if(e.fuori)return fuori("Questa partita non c’è più, o non ne fai più parte.");casa(e.message+" Riprovo da solo.");await new Promise(k=>setTimeout(k,3000))}}})();
+</script></body></html>
